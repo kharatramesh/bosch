@@ -1,0 +1,41 @@
+additionalTrustBundlePolicy: Proxyonly
+apiVersion: v1
+baseDomain: priartw.com
+compute:
+- architecture: amd64
+  hyperthreading: Enabled
+  name: worker
+  platform: 
+    aws:
+      type: t2.large
+
+  replicas: 2
+controlPlane:
+  architecture: amd64
+  hyperthreading: Enabled
+  name: master
+  platform: 
+    aws:
+      type: t2.xlarge
+  replicas: 1
+metadata:
+  name: cluster27
+networking:
+  clusterNetwork:
+  - cidr: 10.128.0.0/14
+    hostPrefix: 23
+  machineNetwork:
+  - cidr: 10.0.0.0/16
+  networkType: OVNKubernetes
+  serviceNetwork:
+  - 172.30.0.0/16
+osImageStream: rhel-10
+platform:
+  aws:
+    ipFamily: IPv4
+    region: ap-south-1
+    vpc: {}
+publish: External
+pullSecret: '{"auths":{"cloud.openshift.com":{"auth":"b3Blb2Nlc3NfMYzTFZMQ0FGRDNSWA==","email":"kharh@gmail.com"},"quay.io":{"auth":"b3BlkyVjSWA==","email":"khara@gmail.com"},"registry.connect.redhat.com":{"auth":"fHVoYy0xaUIwcXQzdklybmJGaW44dDdhT0cwWjliOTE6ZXlKaGJHY2lPaUpTVXpVeE1pSjkuZXlKemRXSWlPaUkyTVRJMk9UYzJNelkzWkdZME5XRmtPRFE0TURabU1XUTJNbVZrT0RBMU1DSjkuZlpNdVdIY3cydVRDOVBCSXoxakpCaEZ5OExTYS1MM2NXZWFkUkZoYkhBVjA1WnVYLWROTVYwUVk1N1ZISnEwVDVBMzNWblhpS3g5TFpUekd1OERrWXhRS2FrZDk4Vk5iX1R4c0Z5SmxzY3diREZUMGExVnlHalp6emRBb2FQOXMyNFVOLVFERzFiaWZ5TE91VU5sSFhaZFVIVlZERjg4S015cngzZlF3aDY0bGZxT1lBck5qOGR2QjlMdWVwZGdHbWkyZkY3bU5QS25tNVRaamFmZkV0TmNsMjBjRGt0ZHhLeWVmSVhTaTRKNFFBYk5wVmpGVlZjZWhydENTX2Vuel9RRDNmRXBIQjdJLW52ajZxNXp0ellkcUx3UVBQOGVITFZkRDRsSUxJaTN0TzdoSFE4VmZadW5ONlc4OXYxZzAzX2FMRU9kR1c5QXp6RWQ1WDQzVDc2WDZfcmJSdWlZVFdhUVlqeUNqZzdxVlNVVlVQNk52eVRObFZDMUN0UENwbzdWaDRSN0huZDFLUVVGSVphNzhFRzBBeVFNaGMxQlNRTUhubmZlY2ZOUlhZd0gtcHQ3emRVa3VpVHdLUWFtRF92UTJkMHVvRC1XdzAwdkFrdU0xWGJONkQySDZ4X3hpWk1YeDdEb0YxTzl0M0FhQzBNeF8zemN4YlU0OUpxTVJQaHZPU1NiZ01STHVqVTF6aGwwejNOSGUtNEJYbmQtNU93WV9NNk1qU2VuVUhRSXhTV3U4MTdhb1pVYVJwWjhBZXZONU1xRTFFQ0ZOX2JobXJLeUtxdTY3dUhXTk9TMjZEZFpSZmozR2thWjRaeWJweEJHQlZSUTJPaUxGLWNkNk1PMERLTVpwUkpEZGxyUGpIV1ZBMjB6QWFrTEJ4bnFocXowaUdBcmJiblk=","email":"khararamesh@gmail.com"},"registry.redhat.io":{"auth":"fHVoYy0xaUIwcXQzdklybmJGaW44dDdhT0cwWjliOTE6ZXlKaGJHY2lPaUpTVXpVeE1pSjkuZXlKemRXSWlPaUkyTVRJMk9UYzJNelkzWkdZME5XRmtPRFE0TURabU1XUTJNbVZrT0RBMU1DSjkuZlpNdVdIY3cydVRDOVBCSXoxakpCaEZ5OExTYS1MM2NXZWFkUkZoYkhBVjA1WnVYLWROTVYwUVk1N1ZISnEwVDVBMzNWblhpS3g5TFpUekd1OERrWXhRS2FrZDk4Vk5iX1R4c0Z5SmxzY3diREZUMGExVnlHalp6emRBb2FQOXMyNFVOLVFERzFiaWZ5TE91VU5sSFhaZFVIVlZERjg4S015cngzZlF3aDY0bGZxT1lBck5qOGR2QjlMdWVwZGdHbWkyZkY3bU5QS25tNVRaamFmZkV0TmNsMjBjRGt0ZHhLeWVmSVhTaTRKNFFBYk5wVmpGVlZjZWhydENTX2Vuel9RRDNmRXBIQjdJLW52ajZxNXp0ellkcUx3UVBQOGVITFZkRDRsSUxJaTN0TzdoSFE4VmZadW5ONlc4OXYxZzAzX2FMRU9kR1c5QXp6RWQ1WDQzVDc2WDZfcmJSdWlZVFdhUVlqeUNqZzdxVlNVVlVQNk52eVRObFZDMUN0UENwbzdWaDRSN0huZDFLUVVGSVphNzhFRzBBeVFNaGMxQlNRTUhubmZlY2ZOUlhZd0gtcHQ3emRVa3VpVHdLUWFtRF92UTJkMHVvRC1XdzAwdkFrdU0xWGJONkQySDZ4X3hpWk1YeDdEb0YxTzl0M0FhQzBNeF8zemN4YlU0OUpxTVJQaHZPU1NiZ01STHVqVTF6aGwwejNOSGUtNEJYbmQtNU93WV9NNk1qU2VuVUhRSXhTV3U4MTdhb1pVYVJwWjhBZXZONU1xRTFFQ0ZOX2JobXJLeUtxdTY3dUhXTk9TMjZEZFpSZmozR2thWjRaeWJweEJHQlZSUTJPaUxGLWNkNk1PMERLTVpwUkpEZGxyUGpIV1ZBMjB6QWFrTEJ4bnFocXowaUdBcmJiblk=","email":"khararamesh@gmail.com"}}}'
+sshKey: |
+  ssh-rsa AAAAB3NzaC1yc2EAAAADAQA3X7qZ/Yq/riiH3aw33/k/jE= root@vm1
