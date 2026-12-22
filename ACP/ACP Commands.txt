@@ -1,0 +1,409 @@
+ac37d065fe8ce43ae84b0dd029d1760d-358419941.ap-south-1.elb.amazonaws.com
+
+kharatramesh@gmail.com
+7208033455
+ramesh ss kharat
+
+# Create project
+ac adm new-project banking --cluster workload1
+
+# List projects
+ac get projects
+
+# Describe project
+ac describe project banking
+
+
+===================================
+
+Operation	Command
+List projects			ac get projects
+Display project details		ac describe project my-project
+Create project			ac adm new-project my-project --cluster global
+Create project across clusters	ac adm new-project my-project --cluster cluster1,cluster2
+Delete project			ac delete project my-project
+
+===========================================================
+
+# Create namespace under an ACP project
+ac adm new-project-namespace banking-dev \
+  --project banking \
+  --cluster workload1
+
+# Create another namespace
+ac adm new-project-namespace banking-prod \
+  --project banking \
+  --cluster workload1
+
+
+============================================================
+
+List namespaces	ac get namespaces
+Create namespace		ac create namespace dev
+Describe namespace		ac describe namespace dev
+Delete namespace		ac delete namespace dev
+Switch namespace		ac namespace dev
+Display current namespace	ac namespace
+List all namespaces		ac get ns
+Get namespace YAML		ac get ns dev -o yaml
+Edit namespace			ac edit namespace dev
+Label namespace			ac label namespace dev environment=development
+
+=======================================================================
+
+
+# Create quota
+ac create quota dev-quota \
+  --hard=pods=50,requests.cpu=10,requests.memory=20Gi \
+  -n dev
+
+# View quotas
+ac get resourcequota -n dev
+
+# Describe quota
+ac describe resourcequota dev-quota -n dev
+
+# Delete quota
+ac delete resourcequota dev-quota -n dev
+
+
+
+==================================================
+
+
+
+# Create LimitRange
+ac create limitrange dev-limits \
+  --default=cpu=500m,memory=512Mi \
+  --default-request=cpu=100m,memory=128Mi \
+  -n dev
+
+# View LimitRange
+ac get limitrange -n dev
+
+# Describe LimitRange
+ac describe limitrange dev-limits -n dev
+
+
+
+=======================================================
+4. Pod management
+Operation			Command
+List pods			ac get pods
+List pods in all namespaces	ac get pods -A
+Create pod			ac run nginx --image=nginx
+Describe pod			ac describe pod nginx
+Delete pod			ac delete pod nginx
+Get pod YAML			ac get pod nginx -o yaml
+Get pod details			ac get pod nginx -o wide
+View logs			ac logs nginx
+Follow logs			ac logs -f nginx
+Previous container logs		ac logs nginx --previous
+Execute command in pod		ac exec -it nginx -- /bin/bash
+Execute shell			ac exec -it nginx -- sh
+Copy file to pod		ac cp file.txt dev/nginx:/tmp/file.txt
+Copy file from pod		ac cp dev/nginx:/tmp/file.txt ./file.txt
+Get pod events			ac describe pod nginx
+Delete all pods by label	ac delete pods -l app=nginx
+
+=============================================
+ac run nginx --image=nginx:latest \
+  --port=80 \
+  --restart=Always
+
+ac get pods -o wide
+
+ac describe pod nginx
+
+ac logs -f nginx
+
+ac exec -it nginx -- bash
+
+===========================================
+Operation	Command
+List deployments	ac get deployments
+Create deployment	ac create deployment nginx --image=nginx
+Describe deployment	ac describe deployment nginx
+Scale deployment	ac scale deployment nginx --replicas=5
+Delete deployment	ac delete deployment nginx
+Edit deployment	ac edit deployment nginx
+View deployment YAML	ac get deployment nginx -o yaml
+Update container image	ac set image deployment/nginx nginx=nginx:1.27
+Set environment variable	ac set env deployment/nginx ENV=production
+Set resource limits	ac set resources deployment/nginx --limits=cpu=500m,memory=512Mi
+Restart deployment	ac rollout restart deployment/nginx
+Check rollout status	ac rollout status deployment/nginx
+View rollout history	ac rollout history deployment/nginx
+Rollback deployment	ac rollout undo deployment/nginx
+Pause rollout	ac rollout pause deployment/nginx
+Resume rollout	ac rollout resume deployment/nginx
+===============================================================
+
+ac create deployment webapp --image=nginx:latest
+
+ac scale deployment webapp --replicas=3
+
+ac set image deployment/webapp nginx=nginx:1.27
+
+ac rollout status deployment/webapp
+
+ac rollout history deployment/webapp
+
+ac rollout undo deployment/webapp
+=======================================================
+
+
+# All commands
+ac help
+
+# Administrative commands
+ac adm -h
+
+# Get command help
+ac get --help
+
+# Create command help
+ac create --help
+
+# Autoscaling help
+ac autoscale --help
+
+# Project administration help
+ac adm new-project --help
+
+# Namespace creation help
+ac adm new-project-namespace --help
+
+# RBAC administration help
+ac adm policy --help
+
+# Configuration help
+ac config --help
+
+# Resource API discovery
+ac api-resources
+
+# Resource definitions
+ac explain deployment
+ac explain service
+ac explain hpa
+ac explain pod
+
+
+===================
+
+# Create resources
+ac apply -f deployment.yaml
+
+# Create multiple resources
+ac apply -f ./manifests/
+
+# Apply recursively
+ac apply -R -f ./manifests/
+
+# Validate differences before applying
+ac diff -f deployment.yaml
+
+# Delete resources defined in YAML
+ac delete -f deployment.yaml
+
+# Replace resource
+ac replace -f deployment.yaml
+
+# Edit live resource
+ac edit deployment webapp
+
+# Patch resource
+ac patch deployment webapp \
+  -p '{"spec":{"replicas":5}}'
+
+# Wait until deployment is ready
+ac wait --for=condition=Available deployment/webapp --timeout=180s
+
+# Generate YAML without creating resource
+ac create deployment webapp \
+  --image=nginx --dry-run=client -o yaml
+
+================================================
+
+
+# Show current context
+ac config current-context
+
+# List contexts
+ac config get-contexts
+
+# List clusters
+ac config get-clusters
+
+# List users
+ac config get-users
+
+# Switch cluster
+ac config use-cluster workload1
+
+# Switch context
+ac config use-context prod/workload1
+
+# Switch ACP platform session
+ac config use-session prod
+
+# Display configuration
+ac config view
+
+# Switch namespace
+ac namespace banking-dev
+
+# Display current namespace and cluster
+ac namespace
+
+# Synchronize configuration
+ac config sync
+
+==================================
+
+
+# Login to ACP registry
+kubectl acp login https://acp.example.com
+
+# Pull image
+kubectl acp pull registry.cluster.local/dev/myapp:latest
+
+# Push image
+kubectl acp push registry.cluster.local/dev/myapp:v1
+
+# Push remote image to ACP registry
+kubectl acp push \
+  docker.io/library/nginx:latest \
+  registry.cluster.local/dev/nginx:latest
+
+
+# Grant user image-pull permission
+ac create rolebinding image-pull \
+  --clusterrole=system:image-puller \
+  --user=alice \
+  -n dev
+
+# Grant user image-push permission
+ac create rolebinding image-push \
+  --clusterrole=system:image-pusher \
+  --user=alice \
+  -n dev
+
+
+
+apt update
+apt install -y curl dnsutils iputils-ping netcat-openbsd
+
+# DNS resolution
+nslookup kubernetes.default
+
+# Test application connectivity
+curl http://webapp.dev.svc.cluster.local
+
+# Test TCP connectivity
+nc -zv webapp 80
+
+# Cluster information
+ac cluster-info
+
+# Cluster version
+ac version
+
+# List API resources
+ac api-resources
+
+# List API versions
+ac api-versions
+
+# List all nodes
+ac get nodes
+
+# List all pods
+ac get pods -A
+
+# View events
+ac get events -A
+
+# Sort events by time
+ac get events --sort-by=.lastTimestamp -A
+
+# CPU and memory utilization
+ac top nodes
+
+# Pod CPU and memory utilization
+ac top pods -A
+
+# Container-specific resource usage
+ac top pods --containers -A
+
+# View resource quotas
+ac get resourcequota -A
+
+# View limit ranges
+ac get limitrange -A
+
+
+
+# List nodes
+ac get nodes
+
+# List nodes with IP addresses
+ac get nodes -o wide
+
+# Describe node
+ac describe node worker1
+
+# Get node YAML
+ac get node worker1 -o yaml
+
+# Cordon node
+ac adm cordon worker1
+
+# Drain node
+ac adm drain worker1
+
+# Drain while ignoring DaemonSet pods
+ac adm drain worker1 --ignore-daemonsets
+
+# Uncordon node
+ac adm uncordon worker1
+
+# View node labels
+ac get nodes --show-labels
+
+# Add node label
+ac label node worker1 environment=production
+
+# Remove node label
+ac label node worker1 environment-
+
+# View node taints
+ac describe node worker1
+
+
+# Add NoSchedule taint
+ac adm taint nodes worker1 \
+  dedicated=database:NoSchedule
+
+# Add PreferNoSchedule taint
+ac adm taint nodes worker1 \
+  dedicated=database:PreferNoSchedule
+
+# Add NoExecute taint
+ac adm taint nodes worker1 \
+  dedicated=database:NoExecute
+
+# Remove taint
+ac adm taint nodes worker1 \
+  dedicated:NoSchedule-
+
+
+
+
+
+
+
+
+
+
